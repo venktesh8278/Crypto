@@ -1,12 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020610">
-
-<title>COMXHACK | Personal Chat</title>
+<meta name="theme-color" content="#020712">
+<title>Cyber Contact</title>
 
 <style>
 *{
@@ -17,270 +16,247 @@ box-sizing:border-box;
 
 body{
 min-height:100vh;
-background:#020610;
+background:#020712;
 color:white;
 font-family:Arial,sans-serif;
 display:flex;
-justify-content:center;
 align-items:center;
-padding:20px;
+justify-content:center;
+padding:20px 12px;
 overflow-x:hidden;
 }
 
-/* MATRIX BACKGROUND */
+/* BACKGROUND ANIMATION */
 #matrix{
 position:fixed;
 inset:0;
 width:100%;
 height:100%;
 z-index:0;
-opacity:.45;
-}
-
-/* SCAN EFFECT */
-.scanlines{
-position:fixed;
-inset:0;
+opacity:.55;
 pointer-events:none;
-z-index:1;
-background:repeating-linear-gradient(
-transparent 0px,
-transparent 3px,
-rgba(0,200,255,.07) 4px
-);
 }
 
-/* MOVING GRID */
-.grid{
-position:fixed;
-bottom:-100px;
-left:-50%;
-width:200%;
-height:300px;
-z-index:0;
-opacity:.2;
-background-image:
-linear-gradient(#00cfff 1px,transparent 1px),
-linear-gradient(90deg,#00cfff 1px,transparent 1px);
-background-size:45px 45px;
-transform:perspective(300px) rotateX(55deg);
-animation:gridmove 5s linear infinite;
-}
-
-@keyframes gridmove{
-from{background-position:0 0}
-to{background-position:0 90px}
-}
-
-/* MAIN CARD */
-.container{
+/* MAIN LAYOUT */
+.main{
 position:relative;
-z-index:3;
+z-index:2;
 width:100%;
-max-width:520px;
-padding:18px;
-text-align:center;
-border:1px solid #00cfff;
-border-radius:20px;
-background:rgba(2,10,25,.91);
-box-shadow:0 0 35px #007bff55;
+max-width:900px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:18px;
 }
 
-/* POSTER */
+/* SIDE HACKING ANIMATION */
+.side{
+width:100px;
+height:480px;
+overflow:hidden;
+color:#00ff9d;
+font-family:monospace;
+font-size:12px;
+line-height:2;
+opacity:.75;
+text-shadow:0 0 8px #00ff9d;
+overflow-wrap:anywhere;
+}
+
+.side pre{
+animation:codeMove 12s linear infinite;
+}
+
+.side.right pre{
+animation-direction:reverse;
+}
+
+@keyframes codeMove{
+from{transform:translateY(-45%)}
+to{transform:translateY(0)}
+}
+
+/* POSTER AREA */
+.content{
+width:100%;
+max-width:500px;
+text-align:center;
+}
+
+/* IMAGE ZOOM EFFECT */
 .poster{
 width:100%;
 display:block;
-border-radius:13px;
-border:1px solid #00cfff;
-box-shadow:0 0 20px #008cff55;
+border-radius:16px;
+border:2px solid #00cfff;
+box-shadow:
+0 0 20px #008cff,
+0 0 45px #004cff55;
+animation:zoom 4s ease-in-out infinite;
 }
 
-/* LIVE TERMINAL */
-.terminal{
-margin-top:20px;
-padding:15px;
-border:1px solid #075b86;
-border-radius:10px;
-background:#010813;
-text-align:left;
-font-family:monospace;
-font-size:12px;
-line-height:1.9;
-color:#00ff9d;
-box-shadow:inset 0 0 15px #003b55;
+@keyframes zoom{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.025);
+}
 }
 
-.terminal-title{
-color:#00cfff;
-border-bottom:1px solid #075b86;
-padding-bottom:8px;
-margin-bottom:8px;
-}
-
-.line{
-animation:typing 1s ease-in-out;
-}
-
-@keyframes typing{
-from{opacity:0;transform:translateX(-8px)}
-to{opacity:1;transform:translateX(0)}
-}
-
-.cursor{
-display:inline-block;
-width:7px;
-height:13px;
-background:#00ff9d;
-animation:blink .7s infinite;
-vertical-align:middle;
-}
-
-@keyframes blink{
-50%{opacity:0}
-}
-
-/* HEADING */
-h1{
-margin-top:22px;
-font-size:29px;
-letter-spacing:2px;
-text-shadow:0 0 15px #00cfff;
-}
-
-h1 span{
-color:#00dfff;
-}
-
-/* DESCRIPTION */
-p{
-margin:14px 0 20px;
-font-size:14px;
-line-height:1.7;
-color:#a8c6dc;
-}
-
-/* CHAT BUTTON */
-.chat{
+/* CONTACT BUTTON */
+.contact{
 display:block;
-width:100%;
-padding:19px 10px;
+margin-top:25px;
+padding:19px 15px;
 border-radius:13px;
-text-decoration:none;
-font-size:17px;
-font-weight:900;
-letter-spacing:1px;
-color:#00111b;
 background:linear-gradient(
 90deg,#00cfff,#00ff9d
 );
+color:#00111b;
+font-size:20px;
+font-weight:900;
+letter-spacing:1px;
+text-decoration:none;
 box-shadow:0 0 20px #00cfff;
 animation:glow 2s infinite alternate;
 transition:.3s;
 }
 
-.chat:hover{
-transform:scale(1.03);
+.contact:hover{
+transform:scale(1.04);
 box-shadow:0 0 35px #00ff9d;
 }
 
 @keyframes glow{
-from{box-shadow:0 0 10px #00cfff}
-to{box-shadow:0 0 28px #00ff9d}
+from{
+box-shadow:0 0 10px #00cfff;
+}
+to{
+box-shadow:0 0 30px #00ff9d;
+}
 }
 
-.footer{
-margin-top:20px;
-font-size:11px;
-letter-spacing:2px;
-color:#00cfff;
+/* MOBILE */
+@media(max-width:650px){
+
+.main{
+gap:7px;
 }
 
-@media(max-width:400px){
-h1{font-size:24px}
-.terminal{font-size:10px}
+.side{
+width:35px;
+height:400px;
+font-size:9px;
+opacity:.65;
 }
+
+.content{
+max-width:500px;
+}
+
+.contact{
+font-size:18px;
+padding:17px 10px;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
 <canvas id="matrix"></canvas>
-<div class="scanlines"></div>
-<div class="grid"></div>
 
-<div class="container">
+<div class="main">
 
-<!-- HACKER POSTER -->
+<!-- LEFT CODING ANIMATION -->
+<div class="side">
+<pre>
+01010101
+SYSTEM
+ACCESS
+01010101
+01001010
+CODE
+01010101
+NETWORK
+01001010
+01010101
+SECURITY
+01010101
+01001010
+SERVER
+01010101
+01010101
+01001010
+</pre>
+</div>
+
+<!-- MAIN POSTER AND BUTTON -->
+<div class="content">
+
 <img
-src="hacker.png"
+src="hacker.jpg"
 class="poster"
-alt="COMXHACK Hacker Poster"
+alt="Hacker Poster"
 >
 
-<!-- ANIMATED TERMINAL -->
-<div class="terminal">
-
-<div class="terminal-title">
-COMXHACK SYSTEM TERMINAL
-</div>
-
-<div id="terminalText">
-<div class="line">[SYSTEM] Initializing interface...</div>
-<div class="line">[SECURITY] Secure connection ready.</div>
-<div class="line">[NETWORK] Checking connection...</div>
-<div class="line">[STATUS] Waiting for user request.</div>
-</div>
-
-<span class="cursor"></span>
-
-</div>
-
-<h1>
-COMXHACK
-<br>
-<span>PERSONAL CHAT</span>
-</h1>
-
-<p>
-Kisi bhi legal Cyber Security,
-Tech Support ya Digital Work ke liye
-humse Personal Chat karein.
-<br>
-Click below to get more details.
-</p>
-
-<!-- ONLY PERSONAL CHAT BUTTON -->
 <a
-class="chat"
+class="contact"
 href="https://t.me/comxhacks?text=I%20want%20more%20details"
 target="_blank"
 rel="noopener noreferrer"
 >
-✈ I WANT MORE DETAILS
+✈ संपर्क करें
 </a>
 
-<div class="footer">
-● PERSONAL CHAT AVAILABLE
+</div>
+
+<!-- RIGHT CODING ANIMATION -->
+<div class="side right">
+<pre>
+01010101
+01001010
+ENCRYPT
+01010101
+01001010
+DIGITAL
+01010101
+NETWORK
+01001010
+01010101
+TERMINAL
+01010101
+01001010
+SYSTEM
+01010101
+01010101
+01001010
+</pre>
 </div>
 
 </div>
 
 <script>
 
-/* MATRIX DIGITAL RAIN */
+/* MATRIX RAIN EFFECT */
 
 const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
+
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>#$";
 
 let size=16;
 let drops=[];
 let columns=0;
 
-const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>#$";
-
 function resize(){
 
-const dpr=Math.min(window.devicePixelRatio||1,2);
+const dpr=Math.min(
+window.devicePixelRatio||1,2
+);
 
 canvas.width=innerWidth*dpr;
 canvas.height=innerHeight*dpr;
@@ -298,9 +274,11 @@ drops=Array.from(
 
 function draw(){
 
-ctx.fillStyle="rgba(2,6,16,0.13)";
+ctx.fillStyle="rgba(2,7,18,0.13)";
 
-ctx.fillRect(0,0,innerWidth,innerHeight);
+ctx.fillRect(
+0,0,innerWidth,innerHeight
+);
 
 ctx.font=size+"px monospace";
 
@@ -310,7 +288,7 @@ const char=chars[
 Math.floor(Math.random()*chars.length)
 ];
 
-ctx.fillStyle=Math.random()>.92
+ctx.fillStyle=Math.random()>.9
 ?"#ffffff"
 :Math.random()>.5
 ?"#00ff9d"
@@ -329,7 +307,7 @@ drops[i]*size>innerHeight
 drops[i]=0;
 }
 
-drops[i]+=.55;
+drops[i]+=.6;
 
 }
 
@@ -341,42 +319,6 @@ window.addEventListener("resize",resize);
 
 resize();
 draw();
-
-
-/* ANIMATED TERMINAL TEXT */
-
-const messages=[
-"[SYSTEM] Interface running...",
-"[NETWORK] Connection available.",
-"[SECURITY] Monitoring system status...",
-"[ACCESS] Personal chat is ready.",
-"[COMXHACK] Waiting for your message.",
-"[STATUS] All systems operational."
-];
-
-let index=0;
-
-const terminal=document.getElementById("terminalText");
-
-function updateTerminal(){
-
-const line=document.createElement("div");
-
-line.className="line";
-
-line.textContent=messages[index];
-
-terminal.appendChild(line);
-
-if(terminal.children.length>4){
-terminal.removeChild(terminal.firstChild);
-}
-
-index=(index+1)%messages.length;
-
-}
-
-setInterval(updateTerminal,2200);
 
 </script>
 
