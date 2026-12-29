@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020712">
-<title>COMXHACK | Join Telegram</title>
+<meta name="theme-color" content="#020610">
+
+<title>COMXHACK | Personal Chat</title>
 
 <style>
 *{
@@ -15,86 +16,188 @@ box-sizing:border-box;
 }
 
 body{
-background:#020712;
+min-height:100vh;
+background:#020610;
 color:white;
 font-family:Arial,sans-serif;
-min-height:100vh;
 display:flex;
-align-items:center;
 justify-content:center;
+align-items:center;
 padding:20px;
 overflow-x:hidden;
 }
 
+/* MATRIX BACKGROUND */
 #matrix{
 position:fixed;
-top:0;
-left:0;
+inset:0;
 width:100%;
 height:100%;
 z-index:0;
-opacity:.5;
+opacity:.45;
 }
 
+/* SCAN EFFECT */
+.scanlines{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+background:repeating-linear-gradient(
+transparent 0px,
+transparent 3px,
+rgba(0,200,255,.07) 4px
+);
+}
+
+/* MOVING GRID */
+.grid{
+position:fixed;
+bottom:-100px;
+left:-50%;
+width:200%;
+height:300px;
+z-index:0;
+opacity:.2;
+background-image:
+linear-gradient(#00cfff 1px,transparent 1px),
+linear-gradient(90deg,#00cfff 1px,transparent 1px);
+background-size:45px 45px;
+transform:perspective(300px) rotateX(55deg);
+animation:gridmove 5s linear infinite;
+}
+
+@keyframes gridmove{
+from{background-position:0 0}
+to{background-position:0 90px}
+}
+
+/* MAIN CARD */
 .container{
 position:relative;
-z-index:2;
+z-index:3;
 width:100%;
-max-width:550px;
+max-width:520px;
+padding:18px;
 text-align:center;
-padding:15px;
+border:1px solid #00cfff;
+border-radius:20px;
+background:rgba(2,10,25,.91);
+box-shadow:0 0 35px #007bff55;
 }
 
+/* POSTER */
 .poster{
 width:100%;
 display:block;
-border:2px solid #00cfff;
-border-radius:18px;
-box-shadow:
-0 0 20px #008cff,
-0 0 50px #004cff55;
-transition:.3s;
+border-radius:13px;
+border:1px solid #00cfff;
+box-shadow:0 0 20px #008cff55;
 }
 
-.poster:hover{
-transform:scale(1.01);
+/* LIVE TERMINAL */
+.terminal{
+margin-top:20px;
+padding:15px;
+border:1px solid #075b86;
+border-radius:10px;
+background:#010813;
+text-align:left;
+font-family:monospace;
+font-size:12px;
+line-height:1.9;
+color:#00ff9d;
+box-shadow:inset 0 0 15px #003b55;
 }
 
-.join{
-display:block;
+.terminal-title{
+color:#00cfff;
+border-bottom:1px solid #075b86;
+padding-bottom:8px;
+margin-bottom:8px;
+}
+
+.line{
+animation:typing 1s ease-in-out;
+}
+
+@keyframes typing{
+from{opacity:0;transform:translateX(-8px)}
+to{opacity:1;transform:translateX(0)}
+}
+
+.cursor{
+display:inline-block;
+width:7px;
+height:13px;
+background:#00ff9d;
+animation:blink .7s infinite;
+vertical-align:middle;
+}
+
+@keyframes blink{
+50%{opacity:0}
+}
+
+/* HEADING */
+h1{
 margin-top:22px;
-padding:19px 12px;
-border-radius:14px;
+font-size:29px;
+letter-spacing:2px;
+text-shadow:0 0 15px #00cfff;
+}
+
+h1 span{
+color:#00dfff;
+}
+
+/* DESCRIPTION */
+p{
+margin:14px 0 20px;
+font-size:14px;
+line-height:1.7;
+color:#a8c6dc;
+}
+
+/* CHAT BUTTON */
+.chat{
+display:block;
+width:100%;
+padding:19px 10px;
+border-radius:13px;
+text-decoration:none;
+font-size:17px;
+font-weight:900;
+letter-spacing:1px;
+color:#00111b;
 background:linear-gradient(
 90deg,#00cfff,#00ff9d
 );
-color:#00111c;
-font-size:21px;
-font-weight:900;
-text-decoration:none;
-letter-spacing:1px;
-box-shadow:0 0 25px #00cfff;
+box-shadow:0 0 20px #00cfff;
 animation:glow 2s infinite alternate;
+transition:.3s;
 }
 
-.join:active{
-transform:scale(.96);
-}
-
-.info{
-margin-top:18px;
-color:#00dfff;
-font-size:12px;
-letter-spacing:2px;
+.chat:hover{
+transform:scale(1.03);
+box-shadow:0 0 35px #00ff9d;
 }
 
 @keyframes glow{
-from{
-box-shadow:0 0 10px #00cfff;
+from{box-shadow:0 0 10px #00cfff}
+to{box-shadow:0 0 28px #00ff9d}
 }
-to{
-box-shadow:0 0 30px #00ff9d;
+
+.footer{
+margin-top:20px;
+font-size:11px;
+letter-spacing:2px;
+color:#00cfff;
 }
+
+@media(max-width:400px){
+h1{font-size:24px}
+.terminal{font-size:10px}
 }
 </style>
 </head>
@@ -102,33 +205,69 @@ box-shadow:0 0 30px #00ff9d;
 <body>
 
 <canvas id="matrix"></canvas>
+<div class="scanlines"></div>
+<div class="grid"></div>
 
 <div class="container">
 
-<!-- Hacker poster image -->
+<!-- HACKER POSTER -->
 <img
 src="hacker.png"
-alt="COMXHACK Cyber Security Poster"
 class="poster"
+alt="COMXHACK Hacker Poster"
 >
 
-<!-- Telegram Join Button -->
+<!-- ANIMATED TERMINAL -->
+<div class="terminal">
+
+<div class="terminal-title">
+COMXHACK SYSTEM TERMINAL
+</div>
+
+<div id="terminalText">
+<div class="line">[SYSTEM] Initializing interface...</div>
+<div class="line">[SECURITY] Secure connection ready.</div>
+<div class="line">[NETWORK] Checking connection...</div>
+<div class="line">[STATUS] Waiting for user request.</div>
+</div>
+
+<span class="cursor"></span>
+
+</div>
+
+<h1>
+COMXHACK
+<br>
+<span>PERSONAL CHAT</span>
+</h1>
+
+<p>
+Kisi bhi legal Cyber Security,
+Tech Support ya Digital Work ke liye
+humse Personal Chat karein.
+<br>
+Click below to get more details.
+</p>
+
+<!-- ONLY PERSONAL CHAT BUTTON -->
 <a
-class="join"
-href="https://t.me/comxhack"
+class="chat"
+href="https://t.me/comxhacks?text=I%20want%20more%20details"
 target="_blank"
 rel="noopener noreferrer"
 >
-✈ JOIN TELEGRAM
+✈ I WANT MORE DETAILS
 </a>
 
-<div class="info">
-COMXHACK • CYBER SECURITY • DIGITAL WORK
+<div class="footer">
+● PERSONAL CHAT AVAILABLE
 </div>
 
 </div>
 
 <script>
+
+/* MATRIX DIGITAL RAIN */
 
 const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
@@ -137,28 +276,31 @@ let size=16;
 let drops=[];
 let columns=0;
 
-const chars="01アイウエオ<>#$%";
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>#$";
 
 function resize(){
 
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
+const dpr=Math.min(window.devicePixelRatio||1,2);
 
-columns=Math.floor(window.innerWidth/size);
+canvas.width=innerWidth*dpr;
+canvas.height=innerHeight*dpr;
 
-drops=Array(columns).fill(1);
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+columns=Math.floor(innerWidth/size);
+
+drops=Array.from(
+{length:columns},
+()=>Math.random()*-40
+);
 
 }
 
 function draw(){
 
-ctx.fillStyle="rgba(2,7,18,0.13)";
+ctx.fillStyle="rgba(2,6,16,0.13)";
 
-ctx.fillRect(
-0,0,
-canvas.width,
-canvas.height
-);
+ctx.fillRect(0,0,innerWidth,innerHeight);
 
 ctx.font=size+"px monospace";
 
@@ -168,10 +310,11 @@ const char=chars[
 Math.floor(Math.random()*chars.length)
 ];
 
-ctx.fillStyle=
-Math.random()>.5
+ctx.fillStyle=Math.random()>.92
+?"#ffffff"
+:Math.random()>.5
 ?"#00ff9d"
-:"#00cfff";
+:"#008cff";
 
 ctx.fillText(
 char,
@@ -180,13 +323,13 @@ drops[i]*size
 );
 
 if(
-drops[i]*size>canvas.height
-&& Math.random()>.97
+drops[i]*size>innerHeight
+&&Math.random()>.975
 ){
 drops[i]=0;
 }
 
-drops[i]+=.6;
+drops[i]+=.55;
 
 }
 
@@ -198,6 +341,42 @@ window.addEventListener("resize",resize);
 
 resize();
 draw();
+
+
+/* ANIMATED TERMINAL TEXT */
+
+const messages=[
+"[SYSTEM] Interface running...",
+"[NETWORK] Connection available.",
+"[SECURITY] Monitoring system status...",
+"[ACCESS] Personal chat is ready.",
+"[COMXHACK] Waiting for your message.",
+"[STATUS] All systems operational."
+];
+
+let index=0;
+
+const terminal=document.getElementById("terminalText");
+
+function updateTerminal(){
+
+const line=document.createElement("div");
+
+line.className="line";
+
+line.textContent=messages[index];
+
+terminal.appendChild(line);
+
+if(terminal.children.length>4){
+terminal.removeChild(terminal.firstChild);
+}
+
+index=(index+1)%messages.length;
+
+}
+
+setInterval(updateTerminal,2200);
 
 </script>
 
