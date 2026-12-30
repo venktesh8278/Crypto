@@ -4,319 +4,309 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020712">
-<title>Cyber Contact</title>
+<meta name="theme-color" content="#020905">
+<title>Investment Telegram</title>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-min-height:100vh;
-background:#020712;
-color:white;
-font-family:Arial,sans-serif;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px 12px;
-overflow-x:hidden;
+ background:#020905;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ overflow-x:hidden;
 }
 
-/* BACKGROUND ANIMATION */
-#matrix{
-position:fixed;
-inset:0;
-width:100%;
-height:100%;
-z-index:0;
-opacity:.55;
-pointer-events:none;
+#chart{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ opacity:.55;
 }
 
-/* MAIN LAYOUT */
-.main{
-position:relative;
-z-index:2;
-width:100%;
-max-width:900px;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:18px;
+.overlay{
+ position:fixed;
+ inset:0;
+ background:radial-gradient(
+ ellipse at center,
+ transparent 10%,
+ #020905 100%
+ );
+ z-index:1;
+ pointer-events:none;
 }
 
-/* SIDE HACKING ANIMATION */
-.side{
-width:100px;
-height:480px;
-overflow:hidden;
-color:#00ff9d;
-font-family:monospace;
-font-size:12px;
-line-height:2;
-opacity:.75;
-text-shadow:0 0 8px #00ff9d;
-overflow-wrap:anywhere;
+.container{
+ position:relative;
+ z-index:2;
+ width:100%;
+ max-width:480px;
+ text-align:center;
+ padding:28px 20px;
+ border:1px solid #00ff88;
+ border-radius:22px;
+ background:rgba(2,15,8,.88);
+ box-shadow:0 0 35px #00ff8840;
 }
 
-.side pre{
-animation:codeMove 12s linear infinite;
+/* ROUND LOGO */
+.logo{
+ width:135px;
+ height:135px;
+ border-radius:50%;
+ border:3px solid #00ff88;
+ margin:0 auto 25px;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ box-shadow:0 0 25px #00ff88;
+ animation:zoom 3s ease-in-out infinite;
+ background:#06170d;
 }
 
-.side.right pre{
-animation-direction:reverse;
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
 }
 
-@keyframes codeMove{
-from{transform:translateY(-45%)}
-to{transform:translateY(0)}
-}
-
-/* POSTER AREA */
-.content{
-width:100%;
-max-width:500px;
-text-align:center;
-}
-
-/* IMAGE ZOOM EFFECT */
-.poster{
-width:100%;
-display:block;
-border-radius:16px;
-border:2px solid #00cfff;
-box-shadow:
-0 0 20px #008cff,
-0 0 45px #004cff55;
-animation:zoom 4s ease-in-out infinite;
+.logo-placeholder{
+ color:#00ff88;
+ font-size:55px;
 }
 
 @keyframes zoom{
-0%,100%{
-transform:scale(1);
-}
-50%{
-transform:scale(1.025);
-}
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.07)}
 }
 
-/* CONTACT BUTTON */
-.contact{
-display:block;
-margin-top:25px;
-padding:19px 15px;
-border-radius:13px;
-background:linear-gradient(
-90deg,#00cfff,#00ff9d
-);
-color:#00111b;
-font-size:20px;
-font-weight:900;
-letter-spacing:1px;
-text-decoration:none;
-box-shadow:0 0 20px #00cfff;
-animation:glow 2s infinite alternate;
-transition:.3s;
+/* HEADING */
+h1{
+ font-size:27px;
+ line-height:1.5;
+ color:#fff;
+ text-shadow:0 0 12px #00ff8870;
 }
 
-.contact:hover{
-transform:scale(1.04);
-box-shadow:0 0 35px #00ff9d;
+h1 span{
+ color:#00ff88;
+}
+
+.description{
+ margin:18px 0 25px;
+ color:#c2d9ca;
+ font-size:16px;
+ line-height:1.8;
+}
+
+/* JOIN BUTTON */
+.join{
+ display:block;
+ padding:19px 10px;
+ border-radius:13px;
+ background:linear-gradient(90deg,#00c86a,#00ff9d);
+ color:#001b0c;
+ text-decoration:none;
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1px;
+ box-shadow:0 0 20px #00ff88;
+ animation:glow 2s infinite alternate;
+ transition:.3s;
+}
+
+.join:hover{
+ transform:scale(1.04);
 }
 
 @keyframes glow{
-from{
-box-shadow:0 0 10px #00cfff;
-}
-to{
-box-shadow:0 0 30px #00ff9d;
-}
+ from{box-shadow:0 0 10px #00ff88}
+ to{box-shadow:0 0 30px #00ff88}
 }
 
-/* MOBILE */
-@media(max-width:650px){
-
-.main{
-gap:7px;
+.note{
+ margin-top:17px;
+ color:#79b995;
+ font-size:11px;
+ letter-spacing:1px;
 }
 
-.side{
-width:35px;
-height:400px;
-font-size:9px;
-opacity:.65;
+/* FLOATING NUMBERS */
+.value{
+ position:fixed;
+ z-index:1;
+ color:#00ff88;
+ font-size:17px;
+ font-weight:bold;
+ text-shadow:0 0 12px #00ff88;
+ opacity:.75;
+ pointer-events:none;
+ animation:floatUp linear infinite;
 }
 
-.content{
-max-width:500px;
+@keyframes floatUp{
+ from{transform:translateY(110vh);opacity:0}
+ 15%{opacity:.8}
+ 85%{opacity:.8}
+ to{transform:translateY(-15vh);opacity:0}
 }
 
-.contact{
-font-size:18px;
-padding:17px 10px;
+@media(max-width:400px){
+ h1{font-size:23px}
+ .container{padding:25px 15px}
 }
-
-}
-
 </style>
 </head>
 
 <body>
 
-<canvas id="matrix"></canvas>
+<canvas id="chart"></canvas>
+<div class="overlay"></div>
 
-<div class="main">
+<div class="container">
 
-<!-- LEFT CODING ANIMATION -->
-<div class="side">
-<pre>
-01010101
-SYSTEM
-ACCESS
-01010101
-01001010
-CODE
-01010101
-NETWORK
-01001010
-01010101
-SECURITY
-01010101
-01001010
-SERVER
-01010101
-01010101
-01001010
-</pre>
+<!-- ROUND LOGO IMAGE -->
+<div class="logo">
+<img src="logo.png" alt="Investment Logo"
+onerror="this.style.display='none'">
 </div>
 
-<!-- MAIN POSTER AND BUTTON -->
-<div class="content">
+<h1>
+अगर आपको भी<br>
+<span>Investment</span> करना है
+</h1>
 
-<img
-src="hacker.jpg"
-class="poster"
-alt="Hacker Poster"
->
+<div class="description">
+तो Telegram पर Join करें।<br>
+नीचे क्लिक करें।
+</div>
 
-<a
-class="contact"
-href="https://t.me/comxhacks?text=I%20want%20more%20details"
+<a class="join"
+href="https://t.me/comxhack"
 target="_blank"
-rel="noopener noreferrer"
->
-✈ संपर्क करें
+rel="noopener noreferrer">
+✈ JOIN TELEGRAM GROUP
 </a>
 
-</div>
-
-<!-- RIGHT CODING ANIMATION -->
-<div class="side right">
-<pre>
-01010101
-01001010
-ENCRYPT
-01010101
-01001010
-DIGITAL
-01010101
-NETWORK
-01001010
-01010101
-TERMINAL
-01010101
-01001010
-SYSTEM
-01010101
-01010101
-01001010
-</pre>
+<div class="note">
+MARKET CHART • DEMO ANIMATION
 </div>
 
 </div>
 
 <script>
 
-/* MATRIX RAIN EFFECT */
+/* ANIMATED CANDLESTICK CHART */
 
-const canvas=document.getElementById("matrix");
+const canvas=document.getElementById("chart");
 const ctx=canvas.getContext("2d");
 
-const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>#$";
-
-let size=16;
-let drops=[];
-let columns=0;
+let candles=[];
+let W=0,H=0;
 
 function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ W=innerWidth;
+ H=innerHeight;
+ canvas.width=W*dpr;
+ canvas.height=H*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
 
-const dpr=Math.min(
-window.devicePixelRatio||1,2
-);
-
-canvas.width=innerWidth*dpr;
-canvas.height=innerHeight*dpr;
-
-ctx.setTransform(dpr,0,0,dpr,0,0);
-
-columns=Math.floor(innerWidth/size);
-
-drops=Array.from(
-{length:columns},
-()=>Math.random()*-40
-);
-
+ candles=Array.from({length:Math.ceil(W/13)+3},(_,i)=>({
+  x:i*13,
+  y:H*.48+Math.random()*H*.22,
+  change:(Math.random()-.5)*30
+ }));
 }
 
 function draw(){
 
-ctx.fillStyle="rgba(2,7,18,0.13)";
+ ctx.clearRect(0,0,W,H);
 
-ctx.fillRect(
-0,0,innerWidth,innerHeight
-);
+ /* GRID */
+ ctx.strokeStyle="rgba(0,255,136,.10)";
+ ctx.lineWidth=1;
 
-ctx.font=size+"px monospace";
+ for(let y=0;y<H;y+=55){
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(W,y);
+  ctx.stroke();
+ }
 
-for(let i=0;i<drops.length;i++){
+ /* CANDLESTICKS */
+ candles.forEach((c,i)=>{
 
-const char=chars[
-Math.floor(Math.random()*chars.length)
+  c.y+=Math.sin(Date.now()/700+i)*.35;
+  c.change+=(Math.random()-.5)*2;
+  c.change=Math.max(-28,Math.min(28,c.change));
+
+  let green=c.change>=0;
+  let color=green?"#00ff88":"#ff526b";
+
+  let top=c.y-Math.abs(c.change);
+  let bottom=c.y+Math.abs(c.change);
+
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+
+  ctx.beginPath();
+  ctx.moveTo(c.x+5,top-12);
+  ctx.lineTo(c.x+5,bottom+12);
+  ctx.stroke();
+
+  ctx.fillRect(
+   c.x,
+   Math.min(top,bottom),
+   10,
+   Math.max(5,Math.abs(c.change))
+  );
+
+  c.x-=.8;
+
+ });
+
+ if(candles.length && candles[0].x<-15){
+  candles.shift();
+  candles.push({
+   x:W+10,
+   y:H*.4+Math.random()*H*.35,
+   change:(Math.random()-.5)*30
+  });
+ }
+
+ requestAnimationFrame(draw);
+}
+
+/* FLOATING SAMPLE VALUES */
+
+const values=[
+ "4999+","9999+","14999+","19999+",
+ "24999+","29999+","34999+","39999+",
+ "44999+","49999+","54999+","59999+",
+ "64999+","69999+","74999+","79999+",
+ "84999+","89999+","94999+","99999+"
 ];
 
-ctx.fillStyle=Math.random()>.9
-?"#ffffff"
-:Math.random()>.5
-?"#00ff9d"
-:"#008cff";
-
-ctx.fillText(
-char,
-i*size,
-drops[i]*size
-);
-
-if(
-drops[i]*size>innerHeight
-&&Math.random()>.975
-){
-drops[i]=0;
-}
-
-drops[i]+=.6;
-
-}
-
-requestAnimationFrame(draw);
-
-}
+values.forEach((value,i)=>{
+ const el=document.createElement("div");
+ el.className="value";
+ el.textContent=value;
+ el.style.left=(Math.random()*90)+"%";
+ el.style.animationDuration=(12+Math.random()*15)+"s";
+ el.style.animationDelay=(-Math.random()*20)+"s";
+ document.body.appendChild(el);
+});
 
 window.addEventListener("resize",resize);
-
 resize();
 draw();
 
