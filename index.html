@@ -4,313 +4,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020905">
-<title>Investment Telegram</title>
+<meta name="theme-color" content="#ffffff">
+<title>Investment Learning Community</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
 body{
- background:#020905;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
- overflow-x:hidden;
-}
-
-#chart{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- z-index:0;
- opacity:.55;
-}
-
-.overlay{
- position:fixed;
- inset:0;
- background:radial-gradient(
- ellipse at center,
- transparent 10%,
- #020905 100%
- );
- z-index:1;
- pointer-events:none;
+font-family:Arial,sans-serif;
+background:#f5f8f6;
+color:#26352d;
+min-height:100vh;
+padding:20px;
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 .container{
- position:relative;
- z-index:2;
- width:100%;
- max-width:480px;
- text-align:center;
- padding:28px 20px;
- border:1px solid #00ff88;
- border-radius:22px;
- background:rgba(2,15,8,.88);
- box-shadow:0 0 35px #00ff8840;
+width:100%;
+max-width:450px;
+background:white;
+padding:30px 22px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 5px 30px rgba(0,0,0,.06);
 }
 
-/* ROUND LOGO */
 .logo{
- width:135px;
- height:135px;
- border-radius:50%;
- border:3px solid #00ff88;
- margin:0 auto 25px;
- overflow:hidden;
- display:flex;
- justify-content:center;
- align-items:center;
- box-shadow:0 0 25px #00ff88;
- animation:zoom 3s ease-in-out infinite;
- background:#06170d;
+width:105px;
+height:105px;
+border-radius:50%;
+border:2px solid #d8eadd;
+margin:0 auto 25px;
+overflow:hidden;
+background:#eef7f0;
 }
 
 .logo img{
- width:100%;
- height:100%;
- object-fit:cover;
+width:100%;
+height:100%;
+object-fit:cover;
 }
 
-.logo-placeholder{
- color:#00ff88;
- font-size:55px;
-}
-
-@keyframes zoom{
- 0%,100%{transform:scale(1)}
- 50%{transform:scale(1.07)}
-}
-
-/* HEADING */
 h1{
- font-size:27px;
- line-height:1.5;
- color:#fff;
- text-shadow:0 0 12px #00ff8870;
-}
-
-h1 span{
- color:#00ff88;
+font-size:27px;
+line-height:1.4;
+color:#183e2a;
 }
 
 .description{
- margin:18px 0 25px;
- color:#c2d9ca;
- font-size:16px;
- line-height:1.8;
+font-size:15px;
+line-height:1.8;
+color:#68776d;
+margin:18px 0;
 }
 
-/* JOIN BUTTON */
+.chart-box{
+width:100%;
+height:145px;
+background:#f5faf6;
+border:1px solid #e1eee4;
+border-radius:12px;
+margin:22px 0;
+overflow:hidden;
+}
+
+.chart-box svg{
+width:100%;
+height:100%;
+}
+
+.chart-line{
+stroke-dasharray:500;
+stroke-dashoffset:500;
+animation:draw 5s linear infinite;
+}
+
+@keyframes draw{
+to{stroke-dashoffset:0}
+}
+
+.info{
+background:#f6faf7;
+padding:15px;
+border-radius:10px;
+font-size:13px;
+line-height:1.7;
+color:#526459;
+margin:20px 0;
+}
+
 .join{
- display:block;
- padding:19px 10px;
- border-radius:13px;
- background:linear-gradient(90deg,#00c86a,#00ff9d);
- color:#001b0c;
- text-decoration:none;
- font-size:19px;
- font-weight:900;
- letter-spacing:1px;
- box-shadow:0 0 20px #00ff88;
- animation:glow 2s infinite alternate;
- transition:.3s;
+display:block;
+background:#16864a;
+color:white;
+padding:16px;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+text-decoration:none;
+transition:.2s;
 }
 
 .join:hover{
- transform:scale(1.04);
-}
-
-@keyframes glow{
- from{box-shadow:0 0 10px #00ff88}
- to{box-shadow:0 0 30px #00ff88}
+background:#106c3b;
 }
 
 .note{
- margin-top:17px;
- color:#79b995;
- font-size:11px;
- letter-spacing:1px;
+font-size:11px;
+color:#89958c;
+margin-top:20px;
+line-height:1.6;
 }
 
-/* FLOATING NUMBERS */
-.value{
- position:fixed;
- z-index:1;
- color:#00ff88;
- font-size:17px;
- font-weight:bold;
- text-shadow:0 0 12px #00ff88;
- opacity:.75;
- pointer-events:none;
- animation:floatUp linear infinite;
-}
-
-@keyframes floatUp{
- from{transform:translateY(110vh);opacity:0}
- 15%{opacity:.8}
- 85%{opacity:.8}
- to{transform:translateY(-15vh);opacity:0}
-}
-
-@media(max-width:400px){
- h1{font-size:23px}
- .container{padding:25px 15px}
-}
 </style>
 </head>
 
 <body>
 
-<canvas id="chart"></canvas>
-<div class="overlay"></div>
-
 <div class="container">
 
-<!-- ROUND LOGO IMAGE -->
 <div class="logo">
-<img src="logo.png" alt="Investment Logo"
-onerror="this.style.display='none'">
+<img src="logo.png" alt="Community Logo">
 </div>
 
 <h1>
-अगर आपको भी<br>
-<span>Investment</span> करना है
+Investment & Market Learning
 </h1>
 
-<div class="description">
-तो Telegram पर Join करें।<br>
-नीचे क्लिक करें।
+<p class="description">
+अगर आप Investment करके अच्छा RETURN लेना है और Financial Markets
+के बारे में सीखना चाहते हैं, तो हमारी
+Telegram group से जुड़ें।
+</p>
+
+<div class="chart-box">
+
+<svg viewBox="0 0 400 145"
+preserveAspectRatio="none">
+
+<g stroke="#e0eae2" stroke-width="1">
+<path d="M0 35H400"/>
+<path d="M0 70H400"/>
+<path d="M0 105H400"/>
+</g>
+
+<path
+d="M0 110 L35 95 L70 105 L105 65 L140 80 L175 50 L210 70 L245 35 L280 55 L315 25 L350 40 L400 15"
+fill="none"
+stroke="#16864a"
+stroke-width="3"
+stroke-linecap="round"
+class="chart-line"
+/>
+
+</svg>
+
+</div>
+
+<div class="info">
+Market Education • Investment Awareness
+<br>
+Learn about financial markets and understand
+investment risks before making decisions.
 </div>
 
 <a class="join"
 href="https://t.me/comxhack"
 target="_blank"
 rel="noopener noreferrer">
-✈ JOIN TELEGRAM GROUP
+JOIN TELEGRAM COMMUNITY
 </a>
 
 <div class="note">
-MARKET CHART • DEMO ANIMATION
+Investments involve risk. Returns are not guaranteed.
+Please do your own research before investing.
 </div>
 
 </div>
-
-<script>
-
-/* ANIMATED CANDLESTICK CHART */
-
-const canvas=document.getElementById("chart");
-const ctx=canvas.getContext("2d");
-
-let candles=[];
-let W=0,H=0;
-
-function resize(){
- const dpr=Math.min(devicePixelRatio||1,2);
- W=innerWidth;
- H=innerHeight;
- canvas.width=W*dpr;
- canvas.height=H*dpr;
- ctx.setTransform(dpr,0,0,dpr,0,0);
-
- candles=Array.from({length:Math.ceil(W/13)+3},(_,i)=>({
-  x:i*13,
-  y:H*.48+Math.random()*H*.22,
-  change:(Math.random()-.5)*30
- }));
-}
-
-function draw(){
-
- ctx.clearRect(0,0,W,H);
-
- /* GRID */
- ctx.strokeStyle="rgba(0,255,136,.10)";
- ctx.lineWidth=1;
-
- for(let y=0;y<H;y+=55){
-  ctx.beginPath();
-  ctx.moveTo(0,y);
-  ctx.lineTo(W,y);
-  ctx.stroke();
- }
-
- /* CANDLESTICKS */
- candles.forEach((c,i)=>{
-
-  c.y+=Math.sin(Date.now()/700+i)*.35;
-  c.change+=(Math.random()-.5)*2;
-  c.change=Math.max(-28,Math.min(28,c.change));
-
-  let green=c.change>=0;
-  let color=green?"#00ff88":"#ff526b";
-
-  let top=c.y-Math.abs(c.change);
-  let bottom=c.y+Math.abs(c.change);
-
-  ctx.strokeStyle=color;
-  ctx.fillStyle=color;
-
-  ctx.beginPath();
-  ctx.moveTo(c.x+5,top-12);
-  ctx.lineTo(c.x+5,bottom+12);
-  ctx.stroke();
-
-  ctx.fillRect(
-   c.x,
-   Math.min(top,bottom),
-   10,
-   Math.max(5,Math.abs(c.change))
-  );
-
-  c.x-=.8;
-
- });
-
- if(candles.length && candles[0].x<-15){
-  candles.shift();
-  candles.push({
-   x:W+10,
-   y:H*.4+Math.random()*H*.35,
-   change:(Math.random()-.5)*30
-  });
- }
-
- requestAnimationFrame(draw);
-}
-
-/* FLOATING SAMPLE VALUES */
-
-const values=[
- "4999+","9999+","14999+","19999+",
- "24999+","29999+","34999+","39999+",
- "44999+","49999+","54999+","59999+",
- "64999+","69999+","74999+","79999+",
- "84999+","89999+","94999+","99999+"
-];
-
-values.forEach((value,i)=>{
- const el=document.createElement("div");
- el.className="value";
- el.textContent=value;
- el.style.left=(Math.random()*90)+"%";
- el.style.animationDuration=(12+Math.random()*15)+"s";
- el.style.animationDelay=(-Math.random()*20)+"s";
- document.body.appendChild(el);
-});
-
-window.addEventListener("resize",resize);
-resize();
-draw();
-
-</script>
 
 </body>
 </html>
